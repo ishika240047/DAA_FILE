@@ -90,23 +90,15 @@ Lakshmangarh, Rajasthan
 To write a Python program to find the sum of two numbers.
 
 ## Program
+<img width="337" height="197" alt="image" src="https://github.com/user-attachments/assets/c5d1ea73-78da-435c-beea-322ed46795bf" />
 
-```python
-a = int(input("Enter first number: "))
-b = int(input("Enter second number: "))
-
-sum = a + b
-
-print("Sum =", sum)
-```
+## flowchart
+<img width="416" height="421" alt="image" src="https://github.com/user-attachments/assets/e94daaa3-90bf-476a-afdf-133d1ec1e902" />
 
 ## Sample Output
 
-```text
-Enter first number: 10
-Enter second number: 20
-Sum = 30
-```
+<img width="722" height="226" alt="image" src="https://github.com/user-attachments/assets/f54420f3-ff53-42f5-a863-25a7691e2950" />
+
 
 [Back to Index](#index)
 
