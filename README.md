@@ -198,12 +198,36 @@ Lakshmangarh – 332311, Sikar, Rajasthan
       <td>Implement DFS and BFS for Undirected Graphs</td>
       <td align="center"><a href="#practical-25-implement-dfs-and-bfs-for-undirected-graphs">Practical 25</a></td>
     </tr>
-    <tr style="background-color:#fafafa;">
-      <td align="center"><strong>App.</strong></td>
-      <td><strong>Source Appendix</strong></td>
-      <td><strong>Comprehensive Executable Source Code Directory</strong></td>
-      <td align="center"><a href="#appendix-complete-source-code-repository">Appendix</a></td>
-    </tr>
+    <tr>
+    <td align="center">26</td>
+    <td>Binary Search</td>
+    <td>Binary Search</td>
+    <td align= "center" ><a href ="#program-26-Binary-Search">Practical  26</a></td>
+  </tr>
+   <tr>
+    <td>27</td>
+    <td>Kruskal's Algorithm</td>
+      <td>Kruskal's Algorithm</td>
+    <td><a href ="#program-27-Kruskal's-Algorithm">Practical 27</a></td>
+  </tr>
+   <tr>
+    <td>28</td>
+        <td>Addition of two number </td>
+    <td>Addition of Two Numbers</td>
+    <td><a href ="#program-28-Addition-of-Two-Numbers">Practical  28</a></td>
+  </tr>
+   <tr>
+    <td>29</td>
+    <td>Prim's Algorithm</td>
+      <td>Prism's Algorithm</td>
+    <td><a href ="#program-29-Prim's-Algorithm">Practical 29</a></td>
+  </tr>
+   <tr>
+    <td>30</td>
+    <td>Fractional Knapsack Using Greedy Algorithm</td>
+        <td>Fractional Knapsack Using Greedy Algorithm</td>
+    <td><a href ="#program-30-Fractional-Knapsack-Using-Greedy-Algorithm">Practical 30</a></td>
+  </tr>
   </tbody>
 </table>
 
@@ -888,15 +912,7 @@ for label, (y_data, filename, color) in complexities.items():
 print("All individual complexity figures generated successfully.")
 ```
 
-## Graphical References
-- **$O(\sqrt{n})$ Plot:** `Graph/fig_sqrt_n.png`
-- **$O(\log n)$ Plot:** `Graph/fig_log_n.png` (from `log_n_comp.py`)
-- **$O(n)$ Plot:** `Graph/fig_complexity1_o(n).png` (from `complexity1.py`)
-- **$O(n \log n)$ Plot:** `Graph/fig_comp_nlogn.png` (from `complexity-nlogn.py`)
-- **$O(n^2)$ Plot:** `Graph/Figure- nsquare.png` (from `complexity-n2.py`)
 
-## Conclusion
-Individual curves visually establish how steep each operation curve grows with input size $n$. Logarithmic and square root curves flatten, while polynomial curves escalate rapidly.
 
 [Back to Index](#index)
 
@@ -904,7 +920,7 @@ Individual curves visually establish how steep each operation curve grows with i
 
 <div style="page-break-after: always;"></div>
 
-# Practical 13: Create Combined Graph Comparing Asymptotic Complexities
+# Practical 13: Combined Graph Comparing Asymptotic Complexities
 
 ## Aim
 To generate a single comprehensive comparative graph displaying all primary asymptotic complexity orders ($O(1)$, $O(\log n)$, $O(\sqrt{n})$, $O(n)$, $O(n \log n)$, $O(n^2)$, $O(n^3)$, and $O(n!)$) on logarithmic scale.
@@ -958,8 +974,7 @@ plt.savefig("Graph/all_complexities.png", dpi=300)
 plt.show()
 ```
 
-## Graph Visualization Reference
-- **Rendered Figure File:** `Graph/all_complexities.png`
+
 
 ## Conclusion
 Placing all functions on a logarithmic scale proves that as $n \to \infty$, algorithms with $O(1)$, $O(\log n)$, or $O(n)$ scale efficiently, while $O(n^2)$, $O(n^3)$, and $O(n!)$ quickly become computationally intractable.
@@ -974,126 +989,11 @@ Placing all functions on a logarithmic scale proves that as $n \to \infty$, algo
 
 ---
 
-# Practical 14: Create Flowcharts for Searching Algorithms
-
-## Aim
-To design structured flowcharts illustrating the control logic, state transitions, and comparison conditions for **Linear Search** and **Binary Search**.
-
-## Linear Search Flowchart
-Linear Search inspects every element sequentially from index $0$ to $n - 1$ until the target is encountered or the list terminates.
-
-```mermaid
-flowchart TD
-    Start([Start Linear Search]) --> Init[i = 0, n = len of arr]
-    Init --> CheckBound{i < n?}
-    CheckBound -- No --> NotFound[Return -1 Target Not Found]
-    CheckBound -- Yes --> CheckVal{arr[i] == target?}
-    CheckVal -- Yes --> Found[Return Index i Target Found]
-    CheckVal -- No --> Inc[i = i + 1]
-    Inc --> CheckBound
-    Found --> End([End])
-    NotFound --> End
-```
-
-## Binary Search Flowchart
-Binary Search operates on sorted lists by repeatedly dividing the search space in half around the calculated midpoint.
-
-```mermaid
-flowchart TD
-    Start([Start Binary Search]) --> Init[low = 0, high = n - 1]
-    Init --> CheckRange{low <= high?}
-    CheckRange -- No --> NotFound[Return -1 Element Not Found]
-    CheckRange -- Yes --> CalcMid[mid = low + high // 2]
-    CalcMid --> Match{arr[mid] == target?}
-    Match -- Yes --> Found[Return mid Target Found]
-    Match -- No --> CheckGreater{arr[mid] > target?}
-    CheckGreater -- Yes --> GoLeft[high = mid - 1]
-    CheckGreater -- No --> GoRight[low = mid + 1]
-    GoLeft --> CheckRange
-    GoRight --> CheckRange
-    Found --> End([End])
-    NotFound --> End
-```
-
-## Conclusion
-Linear search requires no pre-conditions and has $O(n)$ time complexity. Binary search requires a sorted array but reduces worst-case comparisons to $O(\log n)$.
 
 [Back to Index](#index)
 
 ---
 
-<div style="page-break-after: always;"></div>
-
-# Practical 15: Create Flowcharts for Sorting Algorithms
-
-## Aim
-To design flowcharts for **Bubble Sort**, **Selection Sort**, and **Insertion Sort** algorithms.
-
-## Bubble Sort Flowchart
-Adjacent elements are compared and swapped if they are out of order, bubbling the largest unsorted element to the end of the array each pass.
-
-```mermaid
-flowchart TD
-    Start([Start Bubble Sort]) --> InitI[i = 0, n = len of arr]
-    InitI --> CheckI{i < n - 1?}
-    CheckI -- No --> Done([Sorted Array])
-    CheckI -- Yes --> InitJ[j = 0]
-    InitJ --> CheckJ{j < n - 1 - i?}
-    CheckJ -- No --> IncI[i = i + 1]
-    IncI --> CheckI
-    CheckJ -- Yes --> Compare{arr[j] > arr[j+1]?}
-    Compare -- Yes --> Swap[Swap arr[j] and arr[j+1]]
-    Compare -- No --> IncJ[j = j + 1]
-    Swap --> IncJ
-    IncJ --> CheckJ
-```
-
-## Selection Sort Flowchart
-Iteratively locates the minimum element in the remaining unsorted sub-array and places it at the current index.
-
-```mermaid
-flowchart TD
-    Start([Start Selection Sort]) --> InitI[i = 0, n = len of arr]
-    InitI --> CheckI{i < n - 1?}
-    CheckI -- No --> Done([Sorted Array])
-    CheckI -- Yes --> SetMin[min_idx = i, j = i + 1]
-    SetMin --> CheckJ{j < n?}
-    CheckJ -- No --> DoSwap[Swap arr[i] with arr[min_idx]]
-    DoSwap --> IncI[i = i + 1]
-    IncI --> CheckI
-    CheckJ -- Yes --> Comp{arr[j] < arr[min_idx]?}
-    Comp -- Yes --> UpdateMin[min_idx = j]
-    Comp -- No --> IncJ[j = j + 1]
-    UpdateMin --> IncJ
-    IncJ --> CheckJ
-```
-
-## Insertion Sort Flowchart
-Picks elements one by one and inserts them into their correct sorted position relative to the left partition.
-
-```mermaid
-flowchart TD
-    Start([Start Insertion Sort]) --> InitI[i = 1, n = len of arr]
-    InitI --> CheckI{i < n?}
-    CheckI -- No --> Done([Sorted Array])
-    CheckI -- Yes --> SetKey[key = arr[i], j = i - 1]
-    SetKey --> CheckJ{j >= 0 and arr[j] > key?}
-    CheckJ -- Yes --> Shift[arr[j + 1] = arr[j]]
-    Shift --> DecJ[j = j - 1]
-    DecJ --> CheckJ
-    CheckJ -- No --> Insert[arr[j + 1] = key]
-    Insert --> IncI[i = i + 1]
-    IncI --> CheckI
-```
-
-## Conclusion
-The flowcharts illustrate how nested loops control pass counts and intra-array repositioning across quadratic $O(n^2)$ sorting methods.
-
-[Back to Index](#index)
-
----
-
-<div style="page-break-after: always;"></div>
 
 # Practical 16: Implement Searching and Sorting Algorithms in Python
 
@@ -1201,206 +1101,12 @@ Insertion Sort Result: [0, 1, 2, 3, 5, 7, 8]
 
 <div style="page-break-after: always;"></div>
 
-# SECTION E: PYTHON BASICS
-
----
-
-# Practical 17: Python Input and Output Operations
-
-## Aim
-To demonstrate standard input ingestion with `input()`, explicit type conversion, formatted console printing using `sep`, `end`, and formatted string literals (f-strings).
-
-## Algorithm
-1. **Start** the execution.
-2. Read raw string input using `input()`.
-3. Parse and typecast inputs into integers and floating-point values.
-4. Format output using comma separation, custom `sep` delimiters, and `end` character overrides.
-5. Display structured multi-line reports using formatted strings.
-6. **Stop**.
-
-## Python Implementation
-```python
-# Practical 17: Python I/O Operations
-name = input("Enter student name: ")
-roll_no = int(input("Enter enrollment number: "))
-cgpa = float(input("Enter CGPA: "))
-
-# Custom delimiters
-print("\nStudent Details:", name, roll_no, cgpa, sep=" | ")
-
-# Formatting with f-strings and precision specifiers
-print(f"Record: Student {name} (Roll: {roll_no}) holds a CGPA of {cgpa:.2f}")
-
-# Line ending controls
-print("Printing inline sequence: ", end="")
-for digit in range(1, 6):
-    print(digit, end=" -> ")
-print("Done")
-```
-
-## Sample Output
-```text
-Enter student name: Ishika
-Enter enrollment number: 240047
-Enter CGPA: 9.25
-
-Student Details: | Ishika | 240047 | 9.25
-Record: Student Ishika (Roll: 240047) holds a CGPA of 9.25
-Printing inline sequence: 1 -> 2 -> 3 -> 4 -> 5 -> Done
-```
-
-## Conclusion
-`input()` reads inputs as strings, necessitating explicit casts (`int()`, `float()`). Python 3 f-strings provide type interpolation and alignment.
-
-[Back to Index](#index)
-
----
-
-<div style="page-break-after: always;"></div>
-
-# Practical 18: Variables, Data Types, and Basic Operators
-
-## Aim
-To demonstrate Python's fundamental data types (int, float, complex, bool, str) and verify operator behavior across arithmetic, relational, logical, and bitwise categories.
-
-## Algorithm
-1. **Start** the program.
-2. Declare variables of types: integer, float, complex, boolean, string.
-3. Perform arithmetic operations: `+`, `-`, `*`, `/`, `//` (floor division), `%`, `**` (exponentiation).
-4. Evaluate relational and logical operators: `and`, `or`, `not`.
-5. Execute bitwise operations: `&`, `|`, `^`, `<<`, `>>`.
-6. Display results and data types using `type()`.
-7. **Stop**.
-
-## Python Implementation
-```python
-# Practical 18: Variables, Types, and Operators
-
-# Data Types
-a = 20
-b = 6
-flt = 3.14159
-cmp = 2 + 3j
-flag = True
-text = "DAA"
-
-print(
-    f"Types: a={type(a)}, flt={type(flt)}, cmp={type(cmp)}, flag={type(flag)}"
-)
-
-# Arithmetic Operators
-print(f"Addition (a + b): {a + b}")
-print(f"Floor Division (a // b): {a // b}")
-print(f"Modulo (a % b): {a % b}")
-print(f"Exponentiation (a ** 2): {a**2}")
-
-# Relational & Logical Operators
-print(f"Relational (a >= b): {a >= b}")
-print(f"Logical (a > 10 and flag): {a > 10 and flag}")
-
-# Bitwise Operators
-print(f"Bitwise AND (a & b): {a & b}")
-print(f"Bitwise Left Shift (a << 1): {a << 1}")
-```
-
-## Sample Output
-```text
-Types: a=<class 'int'>, flt=<class 'float'>, cmp=<class 'complex'>, flag=<class 'bool'>
-Addition (a + b): 26
-Floor Division (a // b): 3
-Modulo (a % b): 2
-Exponentiation (a ** 2): 400
-Relational (a >= b): True
-Logical (a > 10 and flag): True
-Bitwise AND (a & b): 4
-Bitwise Left Shift (a << 1): 40
-```
-
-## Conclusion
-Python dynamically binds types to objects at runtime. Floor division `//` discards decimal fractions, while `**` computes powers without overflow bounds in Python 3.
-
-[Back to Index](#index)
-
----
-
-<div style="page-break-after: always;"></div>
-
-# Practical 19: Other Basic Python Assignment Programs
-
-## Aim
-To implement fundamental programming problems:
-1. Check Prime Number
-2. Find the Largest of Three Numbers
-3. Number Reversal and Palindrome Check
-4. Swapping Two Variables without a Temporary Variable
-
-## Algorithm & Implementation
-```python
-# Practical 19: Basic Python Programs
-
-
-# 1. Prime Number Check
-def check_prime(n: int) -> bool:
-    if n < 2:
-        return False
-    for i in range(2, int(n**0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
-
-
-# 2. Largest of Three Numbers
-def find_largest(a, b, c):
-    if a >= b and a >= c:
-        return a
-    elif b >= a and b >= c:
-        return b
-    return c
-
-
-# 3. Palindrome Check
-def is_palindrome(val: int) -> bool:
-    s = str(val)
-    return s == s[::-1]
-
-
-# 4. Swapping without Temporary Variable
-x = 15
-y = 40
-print(f"Before Swap: x = {x}, y = {y}")
-x, y = y, x  # Tuple unpacking swap
-print(f"After Swap:  x = {x}, y = {y}")
-
-# Verification
-test_prime = 29
-print(f"\nIs {test_prime} Prime? {check_prime(test_prime)}")
-print(f"Largest of 12, 45, 33 is: {find_largest(12, 45, 33)}")
-test_num = 1221
-print(f"Is {test_num} a Palindrome? {is_palindrome(test_num)}")
-```
-
-## Sample Output
-```text
-Before Swap: x = 15, y = 40
-After Swap:  x = 40, y = 15
-
-Is 29 Prime? True
-Largest of 12, 45, 33 is: 45
-Is 1221 a Palindrome? True
-```
-
-
-[Back to Index](#index)
-
----
-
-<div style="page-break-after: always;"></div>
 
 # SECTION F: TIME AND SPACE COMPLEXITY
 
 ---
 
-# Practical 20: Calculate Algorithm Execution Time Using T2 - T1
+# Practical 20: Calculate Algorithm Execution Time 
 
 ## Aim
 To experimentally measure and calculate the execution time of an algorithm using Python's high-resolution performance counter ($T_2 - T_1$) and compare the empirical runtime across varying algorithm complexities.
@@ -1535,8 +1241,7 @@ Current Memory After Execution:     3.8151 MB
 Generator Object Size:               200 bytes (O(1) memory)
 ```
 
-## Conclusion
-`tracemalloc` measures peak heap memory consumption, demonstrating the difference between memory-heavy $O(n)$ data structures and $O(1)$ lazy iterators.
+
 
 [Back to Index](#index)
 
@@ -1544,18 +1249,12 @@ Generator Object Size:               200 bytes (O(1) memory)
 
 <div style="page-break-after: always;"></div>
 
-# SECTION G: GRAPH TRAVERSAL
-
-*(Strictly following the curriculum method and coding style demonstrated in Dr. P. K. Bishnoi's course slides)*
-
----
 
 # Practical 22: Implement Depth First Search (DFS)
 
 ## Aim
-To implement the Depth First Search (DFS) graph traversal algorithm in Python following the exact object-oriented `Node` and `Graph` class structure from Dr. P. K. Bishnoi's lectures.
-
-## Algorithm (Teacher's Method - Dr. P. K. Bishnoi)
+To implement the Depth First Search (DFS) graph traversal algorithm in Python 
+## Algorithm 
 1. Initialize node class with `data` and `neighbors` list.
 2. Initialize graph class containing an internal node collection `self.nodes`.
 3. Provide `add_node(data)` returning a new `Node` instance.
@@ -1649,8 +1348,6 @@ DFS Traversal:
 A B D C E 
 ```
 
-## Conclusion
-DFS traverses downward along branches until dead ends occur, using recursion as an implicit call stack. Time complexity is $O(V + E)$ where $V$ is vertices and $E$ is edges.
 
 [Back to Index](#index)
 
@@ -1660,10 +1357,9 @@ DFS traverses downward along branches until dead ends occur, using recursion as 
 
 # Practical 23: Implement Breadth First Search (BFS)
 
-## Aim
-To implement the Breadth First Search (BFS) graph traversal algorithm in Python following the exact `Node` and `Graph` object architecture from Dr. P. K. Bishnoi's course slides.
 
-## Algorithm (Teacher's Method - Dr. P. K. Bishnoi)
+
+## Algorithm 
 1. Initialize `visited = set()`.
 2. Initialize FIFO queue using `collections.deque([start])`.
 3. Add `start` to `visited`.
@@ -1761,8 +1457,7 @@ BFS Traversal:
 A B C D E 
 ```
 
-## Conclusion
-BFS systematically visits all adjacent neighbor vertices at the current depth level before progressing to deeper tiers. Time complexity is $O(V + E)$ and queue auxiliary space is $O(V)$.
+
 
 [Back to Index](#index)
 
@@ -1773,24 +1468,17 @@ BFS systematically visits all adjacent neighbor vertices at the current depth le
 # Practical 24: Implement DFS and BFS for Directed Graphs
 
 ## Aim
-To construct a Directed Graph (Digraph) using Dr. P. K. Bishnoi's node-neighbor model and execute both DFS and BFS traversals respecting directed edge constraints.
+To construct a Directed Graph (Digraph) and execute both DFS and BFS traversals respecting directed edge constraints.
 
 ## Graph Design (Directed Edges)
 In a directed graph, adding an edge from `node1` to `node2` only appends `node2` to `node1.neighbors`. No reverse link is created.
 
-```mermaid
-flowchart LR
-    A((A)) --> B((B))
-    A --> C((C))
-    B --> D((D))
-    C --> D
-    D --> E((E))
-```
+
 
 ## Python Implementation
 ```python
-# Practical 24: DFS and BFS for Directed Graphs
-# Follows Dr. P.K. Bishnoi Directed Graph Representation (Slide 74)
+# DFS and BFS for Directed Graphs
+
 
 from collections import deque
 
@@ -1898,7 +1586,7 @@ A B D E C
 # Practical 25: Implement DFS and BFS for Undirected Graphs
 
 ## Aim
-To implement and execute Depth First Search (DFS) and Breadth First Search (BFS) on an Undirected Graph, following Dr. P. K. Bishnoi's code conventions.
+To implement and execute Depth First Search (DFS) and Breadth First Search (BFS) on an Undirected Graph, 
 
 ## Graph Design (Undirected Edges)
 An undirected edge between `node1` and `node2` is bidirectional, requiring symmetric neighbor updates: `node1.neighbors.append(node2)` and `node2.neighbors.append(node1)`.
@@ -2023,7 +1711,227 @@ A B D C E
 
 
 ```
+---
+<div style="page-break-after: always;"></div>
+Program 26:   Binary Search
 
+Aim
+To write a Python program to  Binary Search
+Program
+
+```python
+
+arr = list(map(int, input("Enter numbers separated by spaces: ").split()))
+arr.sort()
+key = int(input("Enter element to search: "))
+ 
+low = 0
+high = len(arr) - 1
+found = False
+ 
+while low <= high:
+    mid = (low + high) // 2
+ 
+    if arr[mid] == key:
+        print("Element found at position", mid + 1)
+        found = True
+        break
+    elif arr[mid] < key:
+        low = mid + 1
+    else:
+        high = mid - 1
+ 
+if not found:
+    print("Element not found")
+```
+Sample output
+<img width="232" height="37" alt="image" src="https://github.com/user-attachments/assets/e289e249-29ec-4347-bcbe-e272e6bec926" />
+
+
+Back to Index
+---
+<div style="page-break-after: always;"></div>
+Program 27:  Kruskal's Algorithm
+
+Aim
+To write a Python program to Kruskal's Algorithm
+
+Program
+
+```python
+
+class Graph:
+    def __init__(self, vertices):
+        self.vertices = vertices
+        self.edges = []
+ 
+    def add_edge(self, u, v, weight):
+        self.edges.append((weight, u, v))
+ 
+    def find(self, parent, vertex):
+        if parent[vertex] != vertex:
+            parent[vertex] = self.find(parent, parent[vertex])
+        return parent[vertex]
+ 
+    def union(self, parent, rank, u, v):
+        root_u = self.find(parent, u)
+        root_v = self.find(parent, v)
+ 
+        if root_u == root_v:
+            return False
+ 
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+        return True
+ 
+    def kruskal(self):
+        parent = {v: v for v in self.vertices}
+        rank = {v: 0 for v in self.vertices}
+        mst = []
+        total_cost = 0
+ 
+        self.edges.sort()
+ 
+        for weight, u, v in self.edges:
+            if self.union(parent, rank, u, v):
+                mst.append((u, v, weight))
+                total_cost += weight
+ 
+        return mst, total_cost
+ 
+ 
+g = Graph(["A", "B", "C", "D", "E"])
+g.add_edge("A", "B", 2)
+g.add_edge("A", "C", 3)
+g.add_edge("B", "C", 1)
+g.add_edge("B", "D", 4)
+g.add_edge("C", "D", 5)
+g.add_edge("C", "E", 6)
+g.add_edge("D", "E", 2)
+ 
+mst, cost = g.kruskal()
+ 
+print("KRUSKAL'S MST")
+for u, v, weight in mst:
+    print(u, "--", weight, "--", v)
+print("Total Cost =", cost)
+```
+Sample output
+<img width="85" height="75" alt="image" src="https://github.com/user-attachments/assets/6ee10c1f-1683-4c6d-9a84-6542961da268" />
+
+Back to Index
+---
+<div style="page-break-after: always;"></div>
+Program 28:   Prim's Algorithm
+
+Aim
+To write a Python program to  Prim's Algorithm
+Program
+
+```python
+class Graph:
+    def __init__(self):
+        self.nodes = {}
+ 
+    def add_edge(self, u, v, weight):
+        self.nodes.setdefault(u, [])
+        self.nodes.setdefault(v, [])
+        self.nodes[u].append((v, weight))
+        self.nodes[v].append((u, weight))
+ 
+    def prim(self, start):
+        visited = {start}
+        mst = []
+        total_cost = 0
+ 
+        while len(visited) < len(self.nodes):
+            min_weight = float("inf")
+            selected_edge = None
+ 
+            for node in visited:
+                for neighbor, weight in self.nodes[node]:
+                    if neighbor not in visited and weight < min_weight:
+                        min_weight = weight
+                        selected_edge = (node, neighbor, weight)
+ 
+            if selected_edge is None:
+                print("Graph is disconnected.")
+                return mst, total_cost
+ 
+            u, v, weight = selected_edge
+            mst.append((u, v, weight))
+            total_cost += weight
+            visited.add(v)
+ 
+        return mst, total_cost
+ 
+ 
+g = Graph()
+g.add_edge("A", "B", 2)
+g.add_edge("A", "C", 3)
+g.add_edge("B", "C", 1)
+g.add_edge("B", "D", 4)
+g.add_edge("C", "D", 5)
+g.add_edge("C", "E", 6)
+g.add_edge("D", "E", 2)
+ 
+mst, cost = g.prim("A")
+ 
+print("PRIM'S MST")
+for u, v, weight in mst:
+    print(u, "--", weight, "--", v)
+print("Total Cost =", cost)
+```
+Sample output
+<img width="80" height="81" alt="image" src="https://github.com/user-attachments/assets/dd10d8c4-b575-4c67-8c45-c1db30f5089c" />
+
+Back to Index
+---
+<div style="page-break-after: always;"></div>
+Program 29:  Fractional Knapsack Using Greedy Algorithm
+
+Aim
+To write a Python program to Fractional Knapsack Using Greedy Algorithm
+Program
+
+```python
+
+n = int(input("Enter number of items: "))
+ 
+items = []
+ 
+for i in range(n):
+    weight = float(input("Enter weight of item: "))
+    value = float(input("Enter value of item: "))
+    items.append((value / weight, weight, value))
+ 
+capacity = float(input("Enter knapsack capacity: "))
+ 
+# Sort items by value/weight ratio in descending order
+items.sort(reverse=True)
+ 
+total_value = 0
+ 
+for ratio, weight, value in items:
+    if capacity == 0:
+        break
+ 
+    if weight <= capacity:
+        total_value += value
+        capacity -= weight
+    else:
+        total_value += ratio * capacity
+        capacity = 0
+ 
+print("Maximum value =", total_value)
+```
+Sample output
+<img width="147" height="110" alt="image" src="https://github.com/user-attachments/assets/44f862fb-a948-4c4c-8f61-823a34b277f4" />
 ---
 
 [Back to Index](#index)
