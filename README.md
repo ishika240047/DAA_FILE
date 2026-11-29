@@ -208,25 +208,25 @@ Lakshmangarh – 332311, Sikar, Rajasthan
     <td>27</td>
     <td>Kruskal's Algorithm</td>
       <td>Kruskal's Algorithm</td>
-    <td><a href ="#program-27-Kruskal's-Algorithm">Practical 27</a></td>
+    <td align= "center"><a href ="#program-27-Kruskal's-Algorithm">Practical 27</a></td>
   </tr>
    <tr>
     <td>28</td>
         <td>Addition of two number </td>
     <td>Addition of Two Numbers</td>
-    <td><a href ="#program-28-Addition-of-Two-Numbers">Practical  28</a></td>
+    <td align= "center"><a href ="#program-28-Addition-of-Two-Numbers">Practical  28</a></td>
   </tr>
    <tr>
     <td>29</td>
     <td>Prim's Algorithm</td>
       <td>Prism's Algorithm</td>
-    <td><a href ="#program-29-Prim's-Algorithm">Practical 29</a></td>
+    <td align= "center"><a href ="#program-29-Prim's-Algorithm">Practical 29</a></td>
   </tr>
    <tr>
     <td>30</td>
     <td>Fractional Knapsack Using Greedy Algorithm</td>
         <td>Fractional Knapsack Using Greedy Algorithm</td>
-    <td><a href ="#program-30-Fractional-Knapsack-Using-Greedy-Algorithm">Practical 30</a></td>
+    <td align= "center"><a href ="#program-30-Fractional-Knapsack-Using-Greedy-Algorithm">Practical 30</a></td>
   </tr>
   </tbody>
 </table>
